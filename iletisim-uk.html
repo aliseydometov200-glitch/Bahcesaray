@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакти | Бахчисарай · Кримськотатарська кухня</title>
+  <link rel="icon" href="images/lale.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="inner">
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="index-uk.html"><img src="images/lale.svg" alt="">Бахчисарай</a>
+      <nav aria-label="Навігація">
+        <a href="index-uk.html">Головна</a>
+        <a href="menu-uk.html">Меню</a>
+        <a href="hikaye-uk.html">Про нас</a>
+        <a href="iletisim-uk.html" aria-current="page">Контакти</a>
+      </nav>
+      <div class="tools">
+        <div class="language">
+          <a href="iletisim.html" lang="tr" aria-label="Türkçe" class="">TR</a>
+          <span>/</span>
+          <a href="iletisim-uk.html" lang="uk" aria-label="Українська" class="active">UA</a>
+        </div>
+        <a class="btn outline" href="iletisim-uk.html#form"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15h1m3 0h1m3 0h1"/></svg>Бронювання</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap section booking">
+      <section>
+        <p class="kicker">Контакти</p>
+        <h1>Бронювання</h1>
+        <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg> Київська область, Україна</p>
+        <p>Виберіть дату, час і кількість гостей, щоб підготувати повідомлення для ресторану.</p>
+        <p class="notice">Це демонстраційна форма. Вона не надсилає повідомлення й не бронює столик. Контактні дані ресторану ще не додано.</p>
+        <img src="images/baklava.webp" alt="Пахлава з горіхами" loading="lazy">
+      </section>
+      <form id="form" autocomplete="off">
+        <h2>Запит на столик</h2>
+        <label>Ваше ім’я<input id="guest" required maxlength="60" pattern=".*\S.*" autocomplete="given-name"></label>
+        <div class="pair">
+          <label>Дата<input id="date" type="date" required></label>
+          <label>Час (Київ)<input id="time" type="time" required></label>
+        </div>
+        <label>Кількість гостей<input id="count" type="number" min="1" max="99" required value="2"></label>
+        <label>Примітка (необов’язково)<textarea id="notes" rows="3" maxlength="350"></textarea></label>
+        <button type="submit" class="btn" disabled>Підготувати повідомлення</button>
+        <noscript>Для перегляду потрібен JavaScript.</noscript>
+        <div id="preview" hidden role="status">
+          <strong>Чернетка · Не надіслано</strong>
+          <p></p>
+          <button class="link" type="button">Скопіювати текст</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="index-uk.html"><img src="images/lale.svg" alt="">Бахчисарай</a>
+      <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg> Київська область, Україна</span>
+      <a href="iletisim-uk.html">Контакти</a>
+    </div>
+    <p class="wrap note">Навчальний проєкт. Меню, ціни та зображення наведено для прикладу. Сайт не приймає бронювання.</p>
+  </footer>
+</body>
+</html>
