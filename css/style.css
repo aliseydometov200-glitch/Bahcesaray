@@ -1,0 +1,197 @@
+/* Bahçesaray — ortak renkler ve yazı stilleri */
+:root {
+  --paper: #fcf7ec;
+  --ink: #2d1b13;
+  --gold: #edc482;
+  --rust: #894226;
+  --line: #ded2bf;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 'Segoe UI', Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; object-fit: cover; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, .brand { font-family: var(--serif); font-weight: 400; line-height: 1.09; }
+h1 { font-size: clamp(2.6rem, 5.1vw, 5rem); letter-spacing: -.04em; }
+h2 { font-size: clamp(2rem, 3.45vw, 3.6rem); letter-spacing: -.035em; }
+h3 { font-size: 1.68rem; }
+p { color: #655246; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; padding: 0; border: none; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #289999; outline-offset: 4px; }
+.wrap { width: min(87%, 1280px); margin: auto; }
+.section { padding-block: clamp(3rem, 5vw, 5.5rem); }
+.icon { width: 1.25rem; height: 1.25rem; vertical-align: -.27em; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.btn, .link { display: inline-flex; align-items: center; gap: .7rem; font-weight: 600; transition: background .2s, color .2s; }
+.btn { background: var(--gold); color: var(--ink); padding: .91rem 1.6rem; border-radius: 5px; justify-content: center; }
+.btn:hover { background: #ffdb9d; }
+.link { color: var(--rust); border-bottom: 1px solid; padding-bottom: .13rem; }
+.link:hover { color: #412619; }
+
+/* Üst menü */
+header, footer { background: #241711; color: var(--paper); }
+.home header { position: absolute; inset: 0 0 auto; z-index: 2; background: transparent; }
+.top, .tools, nav, .brand, .language, .hero-bottom, .slider, .heading, .footer-row {
+  display: flex; align-items: center;
+}
+.top, .hero-bottom, .heading, .footer-row { justify-content: space-between; }
+.top { min-height: 96px; gap: 1.5rem; border-bottom: 1px solid #fff3d83d; }
+.brand { gap: .6rem; font-size: clamp(1.8rem, 2.4vw, 2.45rem); letter-spacing: -.035em; }
+.brand img { width: 2.5rem; }
+nav { gap: clamp(1rem, 2.15vw, 2.6rem); }
+nav a, .language a { padding-block: .5rem; }
+nav a { border-bottom: 1px solid transparent; font-weight: 500; }
+nav a:hover, nav [aria-current], .language .active, .language a:hover, footer a:hover { color: var(--gold); }
+nav [aria-current] { border-color: var(--gold); }
+.tools { gap: 1.7rem; }
+.language { font-size: .875rem; gap: .45rem; font-weight: 600; }
+.language span { opacity: .5; }
+.outline { border: 1px solid var(--gold); background: #24171140; color: var(--gold); padding: .65rem 1.18rem; font-size: .95rem; }
+.outline:hover { color: var(--ink); }
+
+/* Ana sayfa */
+.hero { position: relative; color: var(--paper); background: #20130c; isolation: isolate; }
+.photos, .photos img, .photos::after { position: absolute; inset: 0; height: 100%; width: 100%; }
+.photos { z-index: -1; overflow: hidden; }
+.photos img { object-position: 65% 52%; }
+.photos img:not(:first-child) { left: auto; width: 69%; mask-image: linear-gradient(90deg, transparent, black 36%); }
+.photos::after {
+  content: "";
+  background: linear-gradient(180deg, #110a06da, transparent 27%, transparent 68%, #100805c9),
+              linear-gradient(90deg, #170d07e8, #180f09ad 40%, #160c0610 68%);
+}
+.hero-body { min-height: clamp(670px, 82vh, 880px); padding: 8.2rem 0 2.1rem; display: flex; flex-direction: column; }
+.intro { margin-block: auto; padding: 2rem 0 3.4rem; }
+.kicker { display: flex; align-items: center; gap: .95rem; font-size: .82rem; text-transform: uppercase; font-weight: 600; letter-spacing: .17em; color: var(--rust); }
+.kicker::before { content: ""; width: 2.8rem; height: 1px; background: currentColor; }
+.hero .kicker, .hero em, .hero-bottom .icon, footer .icon { color: var(--gold); }
+.hero h1 { font-size: clamp(4.1rem, 6.55vw, 6.8rem); line-height: 1.02; margin: 1.35rem 0; }
+.hero em { font-weight: normal; }
+:lang(uk) .hero h1 { font-size: clamp(3.6rem, 5.45vw, 5.6rem); }
+.lead { max-width: 28rem; font-size: 1.12rem; color: #f4ebde; margin-bottom: 1.95rem; }
+.hero-bottom, .footer-row { font-size: .94rem; }
+.hero-bottom span .icon, footer .icon { margin-right: .36rem; }
+.slider { gap: .65rem; }
+.slider span { font: italic 1.36rem var(--serif); margin-right: .65rem; }
+.slider button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #f5e4c690; background: #1d100c60; }
+.slider button:hover { background: var(--ink); }
+.slider .icon { color: var(--paper); }
+.heading { gap: 1.4rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2vw; }
+.dish img, .split img, .menu-group img, .booking img { border-radius: 7px; }
+.dish img { aspect-ratio: 1.45; transition: filter .25s; }
+.dish:hover img { filter: brightness(1.1); }
+.dish:hover h3 { color: var(--rust); }
+h3 { display: flex; justify-content: space-between; gap: .8rem; margin: 1.3rem 0 .55rem; }
+h3 span { color: var(--rust); white-space: nowrap; font: 600 1.1rem 'Segoe UI', sans-serif; align-self: center; }
+.band { background: #f2e8d6; padding-block: 4rem; }
+.split, .booking, .menu-group { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 7%; }
+.split img { aspect-ratio: 1.4; }
+.split div > * + *, .booking section > * + * { margin-top: 1.25rem; }
+.split div > p:not(.kicker), .booking section > p:not(.kicker) { font-size: 1.08rem; }
+footer { padding: 2.6rem 0 1.75rem; }
+.footer-row { gap: 1rem; flex-wrap: wrap; }
+.note { color: #d8c8b8; border-top: 1px solid #fff3d83d; margin-top: 2rem; padding-top: 1.3rem; font-size: .875rem; }
+
+/* Menü ve hikâye */
+.page-title { text-align: center; }
+.page-title .kicker, .groups { justify-content: center; }
+.page-title .kicker::after { content: ""; width: 2.8rem; height: 1px; background: currentColor; }
+.page-title h1 { margin-block: .8rem; }
+.groups { display: flex; flex-wrap: wrap; gap: .65rem 2rem; margin: 2rem 0 2.5rem; }
+.groups a { border-bottom: 1px solid var(--rust); color: var(--rust); font-weight: 600; }
+.groups a:hover { color: var(--ink); }
+.menu-group, .story .split + .split { padding-top: 3rem; border-top: 1px solid var(--line); }
+.menu-group { grid-template-columns: 38% 1fr; align-items: start; margin-bottom: 3rem; }
+.menu-group img { aspect-ratio: 1.1; }
+.menu-group h2 { margin-bottom: .7rem; }
+article { padding-block: 1rem; scroll-margin-top: 1rem; }
+article h3 { margin-top: 0; font-size: 1.53rem; }
+article + article { border-top: 1px solid var(--line); }
+article:target { background: #f6e7c9; box-shadow: 0 0 0 .65rem #f6e7c9; }
+.story .split + .split { margin-top: 3rem; }
+
+/* Rezervasyon formu */
+.booking { align-items: start; grid-template-columns: 43% 1fr; }
+.booking img { aspect-ratio: 1.85; }
+.notice { border-left: 2px solid var(--rust); padding-left: 1rem; }
+form { background: #fffdf8; padding: clamp(1.25rem, 3.3vw, 3.7rem); border: 1px solid var(--line); border-radius: 7px; }
+form h2 { font-size: 2.1rem; }
+form > *, .pair { margin-top: 1.25rem; }
+form h2 { margin-top: 0; }
+label { display: block; font-weight: 600; min-width: 0; }
+input, textarea { width: 100%; min-width: 0; padding: .65rem; background: white; border: 1px solid #b7a896; border-radius: 4px; display: block; font-weight: 400; margin-top: .35rem; }
+textarea { resize: vertical; }
+.pair { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem; }
+#preview { border-top: 1px solid var(--line); padding-top: 1rem; overflow-wrap: anywhere; }
+#preview p { margin: 1rem 0; white-space: pre-wrap; }
+
+/* Tablet ve telefon */
+@media (max-width: 1100px) {
+  .wrap { width: 91%; }
+  .top { gap: 1rem; }
+  .tools { gap: 1rem; }
+  .brand { font-size: 1.7rem; }
+  .brand img { width: 2rem; }
+  .outline { padding: .55rem .8rem; }
+  .split, .booking, .menu-group { gap: 4vw; }
+  .cards h3 { font-size: 1.4rem; }
+}
+@media (max-width: 960px) {
+  .top { flex-wrap: wrap; padding: 1rem 0 .5rem; row-gap: .35rem; }
+  nav { order: 3; width: 100%; justify-content: center; gap: 5vw; }
+  .hero-body { padding-top: 10rem; }
+  .photos::after { background: linear-gradient(#100702e8, #10070238 55%, #100702cd), linear-gradient(90deg, #140a0499, transparent); }
+  .cards { gap: 2rem; grid-template-columns: repeat(2, 1fr); }
+  .split img { height: 100%; }
+  .booking { grid-template-columns: 1fr 1.2fr; }
+  .pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 740px) {
+  .wrap { width: 89%; }
+  .hero-body { padding-bottom: 1.2rem; min-height: 710px; }
+  .hero h1 { font-size: clamp(3rem, 10.5vw, 4rem); }
+  :lang(uk) .hero h1 { font-size: clamp(2.1rem, 8.3vw, 3.6rem); }
+  .intro { margin-top: auto; margin-bottom: 0; padding-bottom: 2.5rem; }
+  .lead { font-size: 1rem; max-width: 24rem; }
+  .photos img, .photos img:not(:first-child) { width: 100%; height: 76%; mask-image: linear-gradient(black 68%,transparent); object-position: 78% 50%; }
+  .photos::after { background: linear-gradient(#100702eb, #10070285 17%, #11080512 29%, #180c079c 41%, #20130cef 67%, #20130c); }
+  .hero-bottom { font-size: .82rem; }
+  .slider { gap: .4rem; }
+  .slider span { font-size: 1.08rem; margin-right: .15rem; }
+  .slider button { width: 40px; height: 40px; }
+  .cards, .split, .booking, .menu-group { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .split img, .menu-group img { height: auto; aspect-ratio: 1.55; }
+  .heading { gap: .8rem; margin-bottom: 1.6rem; }
+  .band { padding-block: 2.6rem; }
+  .footer-row { flex-direction: column; align-items: start; }
+  .groups { gap: .7rem 1rem; }
+  .menu-group { padding-top: 2rem; }
+  .pair { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .top { column-gap: .45rem; }
+  .brand { font-size: 1.52rem; gap: .3rem; }
+  .brand img { width: 1.75rem; }
+  .tools { gap: .7rem; }
+  .language { gap: .3rem; }
+  .outline { font-size: 0; gap: 0; padding: .56rem; }
+  nav { justify-content: space-between; gap: 0; font-size: .9rem; }
+  .hero-bottom { gap: .5rem; }
+  .hero-bottom > span { display: flex; align-items: center; max-width: 41%; }
+  .hero-bottom .icon { flex: none; }
+  .slider { margin-left: auto; text-align: right; }
+  .slider button { flex: none; }
+  .slider span { max-width: 6.7rem; line-height: 1.15; }
+  .hero .kicker { font-size: .73rem; }
+  .pair { grid-template-columns: 1fr; }
+  .btn:not(.outline) { min-height: 48px; padding: .8rem 1.3rem; }
+}
+@media (max-width: 370px) {
+  .wrap { width: 92%; }
+  .hero-bottom > span { display: none; }
+  .brand { font-size: 1.38rem; }
+  nav { font-size: .855rem; }
+}
